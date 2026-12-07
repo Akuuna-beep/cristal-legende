@@ -1,0 +1,5 @@
+src/boot_rom.h
+obj/
+site/moteur.js
+site/moteur.wasm
+site/version.txt

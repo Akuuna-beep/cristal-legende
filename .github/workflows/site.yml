@@ -1,0 +1,40 @@
+name: Construire et publier le site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 3.1.74
+      - name: Compiler l'emulateur en WebAssembly
+        run: |
+          python3 -c "d=open('src/boot.bin','rb').read();open('src/boot_rom.h','w').write('static const unsigned char boot_rom[]={'+','.join(str(x) for x in d)+'};\n')"
+          F="-O3 -std=gnu11 -D_GNU_SOURCE -DGB_DISABLE_DEBUGGER -DGB_DISABLE_CHEATS -DGB_DISABLE_CHEAT_SEARCH -DGB_DISABLE_REWIND -D_USE_MATH_DEFINES -Icore -Isrc -Wno-multichar"
+          mkdir -p obj
+          for f in core/*.c; do emcc $F -DGB_INTERNAL -DGB_VERSION='"1.0.5"' -DGB_COPYRIGHT_YEAR='"2026"' -c $f -o obj/$(basename $f .c).o; done
+          emcc $F src/web.c obj/*.o -o site/moteur.js -sMODULARIZE=1 -sEXPORT_NAME=Moteur -sALLOW_MEMORY_GROWTH=1 -sEXPORTED_RUNTIME_METHODS=HEAPU8,HEAP16,HEAPU32 -sENVIRONMENT=web,worker
+          echo "${GITHUB_SHA::8}" > site/version.txt
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

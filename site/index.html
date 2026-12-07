@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1b1640">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<title>Cristal Légende</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="accueil" class="ecran">
+  <img src="logo.png" alt="" class="logo" onerror="this.style.display='none'">
+  <h1>Cristal Légende</h1>
+  <p id="etat">Chargement…</p>
+  <div id="choixRom" hidden>
+    <p>Choisis ta ROM <b>Pokémon - Version Cristal (France)</b> (.gbc). Elle reste sur ton appareil, rien n'est envoyé.</p>
+    <label class="bouton">Choisir le fichier<input type="file" id="fichierRom" accept=".gbc,.gb,.zip" hidden></label>
+  </div>
+  <button id="jouer" class="bouton" hidden>Jouer</button>
+  <p class="petit" id="version"></p>
+</div>
+<div id="jeu" class="ecran" hidden>
+  <canvas id="ecran" width="160" height="144"></canvas>
+  <div id="tactile">
+    <div id="croix"><div data-k="4" class="h"></div><div data-k="2" class="g"></div><div data-k="1" class="d"></div><div data-k="8" class="b"></div></div>
+    <div id="ab"><div data-k="32" class="btn bB">B</div><div data-k="16" class="btn bA">A</div></div>
+    <div id="ss"><div data-k="64" class="pil">SELECT</div><div data-k="128" class="pil">START</div></div>
+  </div>
+  <button id="menuBtn" class="rond">☰</button>
+</div>
+<div id="pause" class="ecran voile" hidden>
+  <h2>Pause</h2>
+  <button class="bouton" id="reprendre">Reprendre</button>
+  <button class="bouton" id="sauverEtat">Sauvegarde rapide</button>
+  <button class="bouton" id="chargerEtat">Reprise rapide</button>
+  <label class="ligne">Volume <input type="range" id="volume" min="0" max="100" value="70"></label>
+  <button class="bouton" id="exporter">Exporter ma sauvegarde</button>
+  <label class="bouton">Importer une sauvegarde<input type="file" id="importer" accept=".sav,.srm" hidden></label>
+</div>
+<script src="moteur.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

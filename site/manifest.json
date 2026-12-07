@@ -1,0 +1,3 @@
+{ "name": "Cristal Légende", "short_name": "Cristal", "start_url": "./", "scope": "./", "display": "fullscreen", "orientation": "any",
+  "background_color": "#120f2e", "theme_color": "#1b1640",
+  "icons": [{ "src": "icone.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }] }
